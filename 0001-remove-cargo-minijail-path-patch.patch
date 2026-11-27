@@ -1,0 +1,7 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -685,4 +685,3 @@
+ [patch.crates-io]
+ audio_streams = { path = "common/audio_streams" }
+ libcras = { path = "libcras_stub" } # ignored by ebuild
+-minijail = { path = "third_party/minijail/rust/minijail" } # ignored by ebuild

@@ -1,0 +1,33 @@
+pkgbase = cros-crosvm
+	pkgdesc = ChromeOS Virtual Machine Monitor
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://chromium.googlesource.com/crosvm/crosvm
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cros-minijail
+	makedepends = git
+	makedepends = pkgconf
+	makedepends = protobuf
+	makedepends = rust
+	makedepends = wayland-protocols
+	depends = alsa-lib
+	depends = cros-minijail
+	depends = dtc
+	depends = libcap
+	depends = libusb
+	depends = libva
+	depends = libx11
+	depends = mesa
+	depends = openssl
+	depends = virglrenderer
+	depends = wayland
+	options = !lto
+	source = crosvm::git+https://chromium.googlesource.com/crosvm/crosvm#branch=main
+	source = 0001-remove-cargo-minijail-path-patch.patch
+	sha256sums = SKIP
+	sha256sums = cb70b7978ea5903f0d282ac416e7859012ad36b12923d52e0981e905d39059f1
+
+pkgname = cros-crosvm
