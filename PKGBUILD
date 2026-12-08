@@ -25,6 +25,7 @@ makedepends=(
   'clang'
   'cros-minijail'
   'git'
+  'curl'
   'pkgconf'
   'protobuf'
   'rust'
@@ -83,8 +84,17 @@ prepare() {
   local minijail_src=""
   if [[ -n "${_local_src_dir}" ]]; then
     minijail_src="${_local_src_dir}/../minijail/rust"
-  else
+  elif [[ -d "${srcdir}/crosvm/third_party/minijail/rust" ]]; then
     minijail_src="${srcdir}/crosvm/third_party/minijail/rust"
+  else
+    # Upstream crosvm no longer vendors the minijail crates; fetch them from
+    # platform2 the same way the ChromiumOS tree provides them.
+    rm -rf "${srcdir}/minijail-upstream"
+    mkdir -p "${srcdir}/minijail-upstream"
+    curl -fsSL --retry 3 \
+      "https://chromium.googlesource.com/chromiumos/platform/minijail/+archive/refs/heads/main/rust.tar.gz" \
+      | tar -xz -C "${srcdir}/minijail-upstream"
+    minijail_src="${srcdir}/minijail-upstream"
   fi
   if [[ -z "${minijail_src}" || ! -d "${minijail_src}/minijail" || ! -d "${minijail_src}/minijail-sys" ]]; then
     echo "ERROR: minijail rust crates not found under ${minijail_src:-<empty>}" >&2
